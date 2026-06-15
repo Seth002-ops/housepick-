@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HousePick - Pick. Click. Move In.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header/Navigation -->
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon"></div>
+      <div>
+        <div>HousePick</div>
+        <div class="slogan">Pick. Click. Move In.</div>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#properties">Browse</a>
+      <a href="#about">About</a>
+      <a href="pages/tenant-dashboard.html" class="btn btn-small">Tenant</a>
+      <a href="pages/landlord-dashboard.html" class="btn btn-small btn-secondary">Landlord</a>
+      <a href="pages/login.html" class="btn btn-small">Login</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Find Your Perfect Home</h1>
+      <p>Browse, book, and move in with confidence. Secure payments and verified landlords.</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search by location..." id="searchInput">
+        <button class="btn" id="searchBtn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section id="properties" class="container">
+    <h2 style="margin-top: 3rem; margin-bottom: 1rem;">Featured Properties</h2>
+    <div class="grid" id="propertiesGrid">
+      <!-- Properties will be loaded here by JavaScript -->
+      <div class="property-card">
+        <img src="images/placeholder-1.jpg" alt="Property" class="property-image">
+        <div class="property-info">
+          <h3 class="card-title">Modern 2BR Apartment</h3>
+          <p class="property-location">📍 Nairobi, Kilimani</p>
+          <p class="property-price">Ksh 45,000/month</p>
+          <div class="amenities">
+            <span class="amenity-tag">WiFi</span>
+            <span class="amenity-tag">Parking</span>
+            <span class="amenity-tag">Gym</span>
+          </div>
+          <button class="btn" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="property-card">
+        <img src="images/placeholder-2.jpg" alt="Property" class="property-image">
+        <div class="property-info">
+          <h3 class="card-title">Spacious 3BR House</h3>
+          <p class="property-location">📍 Nairobi, Westlands</p>
+          <p class="property-price">Ksh 65,000/month</p>
+          <div class="amenities">
+            <span class="amenity-tag">Garden</span>
+            <span class="amenity-tag">Pool</span>
+            <span class="amenity-tag">Security</span>
+          </div>
+          <button class="btn" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="property-card">
+        <img src="images/placeholder-3.jpg" alt="Property" class="property-image">
+        <div class="property-info">
+          <h3 class="card-title">Cozy Studio</h3>
+          <p class="property-location">📍 Nairobi, CBD</p>
+          <p class="property-price">Ksh 25,000/month</p>
+          <div class="amenities">
+            <span class="amenity-tag">WiFi</span>
+            <span class="amenity-tag">Furnished</span>
+          </div>
+          <button class="btn" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container" style="margin: 4rem 0;">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Why Choose HousePick?</h2>
+    <div class="grid">
+      <div class="card text-center">
+        <h3 class="card-title">🔒 Secure Payments</h3>
+        <p class="card-description">All transactions are encrypted and processed through M-PESA with verified accounts.</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="card-title">✅ Verified Landlords</h3>
+        <p class="card-description">Every landlord is verified to ensure you're renting from legitimate property owners.</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="card-title">💬 Direct Messaging</h3>
+        <p class="card-description">Chat directly with landlords and schedule viewings through our secure platform.</p>
+      </div>
+      <div class="card text-center">
+        <h3 class="card-title">📊 Transparent Pricing</h3>
+        <p class="card-description">No hidden fees. See exactly what you're paying and get digital receipts for every transaction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background-color: #1E3A8A; color: white; padding: 2rem; text-align: center; margin-top: 4rem;">
+    <p>&copy; 2026 HousePick. All rights reserved. | <a href="#" style="color: #FACC15; text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: #FACC15; text-decoration: none;">Terms of Service</a></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

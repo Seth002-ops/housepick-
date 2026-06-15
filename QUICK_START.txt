@@ -1,0 +1,221 @@
+HOUSEPICK PROJECT - QUICK REFERENCE
+===================================
+
+🏠 PROJECT NAME: HousePick
+📝 SLOGAN: "Pick. Click. Move In."
+📅 CREATED: June 2026
+📊 STATUS: Development Phase ✨
+
+---
+
+⚡ QUICK START
+==============
+
+1. BACKEND SETUP:
+   $ cd backend
+   $ npm install
+   $ cp .env.example .env
+   (Edit .env with MongoDB & M-PESA credentials)
+   $ npm run dev
+
+2. FRONTEND SETUP:
+   $ cd frontend
+   $ python -m http.server 8000
+   (Open http://localhost:8000 in browser)
+
+---
+
+📁 PROJECT STRUCTURE
+====================
+
+HousePick/
+├── frontend/              (HTML, CSS, JS)
+│   ├── index.html         (Landing page)
+│   ├── /pages/            (Dashboards & auth pages)
+│   ├── /css/style.css     (Branding & responsive design)
+│   └── /js/               (Frontend logic)
+│
+├── backend/               (Node.js/Express API)
+│   ├── server.js          (Main server)
+│   ├── package.json       (Dependencies)
+│   ├── /routes/           (API endpoints)
+│   ├── /models/           (MongoDB schemas)
+│   └── /middleware/       (JWT authentication)
+│
+└── docs/                  (Documentation)
+    ├── MASTER_PROMPT.md   (Full spec)
+    ├── API_DOCUMENTATION.md
+    ├── SETUP_GUIDE.md
+    ├── SECURITY.md
+    └── DEPLOYMENT.md
+
+---
+
+🎨 BRANDING
+===========
+
+Colors:
+  • Primary Blue: #1E3A8A
+  • Emerald Green: #10B981
+  • Sunset Orange: #F97316
+  • Soft Yellow: #FACC15
+  • Warm Beige: #F5F5DC
+
+Typography: Poppins / Inter (sans-serif)
+
+---
+
+🔐 AUTHENTICATION
+=================
+
+Users: Tenant | Landlord | Admin
+
+Demo Credentials:
+  Email: demo@housepick.com
+  Password: demo123
+
+---
+
+💳 PAYMENT SPLIT
+================
+
+Tenant Pays: Ksh 45,000
+  ↓
+Platform Wallet (M-PESA)
+  ↓
+Split:
+  • Landlord: 90% (Ksh 40,500)
+  • Platform: 10% (Ksh 4,500)
+
+---
+
+🔗 KEY ENDPOINTS
+================
+
+Auth:
+  POST /api/auth/register
+  POST /api/auth/login
+
+Properties:
+  GET /api/properties
+  POST /api/properties (landlord)
+  PUT /api/properties/:id (landlord)
+  DELETE /api/properties/:id (landlord)
+
+Payments:
+  POST /api/payments/initiate (tenant)
+  POST /api/payments/withdraw (landlord)
+  GET /api/payments/history/:userId
+
+Dashboards:
+  GET /api/dashboard/tenant
+  GET /api/dashboard/landlord
+  GET /api/dashboard/admin
+
+---
+
+🧪 TEST WORKFLOWS
+==================
+
+1. TENANT:
+   • Register as tenant
+   • Browse properties
+   • Add to cart
+   • View dashboard
+
+2. LANDLORD:
+   • Register as landlord
+   • Upload property
+   • View earnings
+   • Withdraw funds
+
+3. ADMIN:
+   • View analytics
+   • Manage users
+   • Review transactions
+
+---
+
+🔒 SECURITY FEATURES
+====================
+
+✓ JWT Authentication
+✓ Password Hashing (bcrypt)
+✓ Verified Accounts
+✓ Encrypted Messages
+✓ HTTPS/TLS
+✓ CORS Protection
+✓ Role-Based Access
+
+---
+
+📚 DOCUMENTATION LINKS
+=====================
+
+Main README:
+  $ cat README.md
+
+Setup Instructions:
+  $ cat docs/SETUP_GUIDE.md
+
+API Reference:
+  $ cat docs/API_DOCUMENTATION.md
+
+Security Guidelines:
+  $ cat docs/SECURITY.md
+
+Deployment Options:
+  $ cat docs/DEPLOYMENT.md
+
+Master Specification:
+  $ cat docs/MASTER_PROMPT.md
+
+---
+
+⚙️ TECH STACK
+=============
+
+Frontend: HTML5, CSS3, JavaScript
+Backend: Node.js, Express.js
+Database: MongoDB
+Payments: Safaricom Daraja API (M-PESA)
+Auth: JWT
+Hosting: Vercel (frontend), Heroku/AWS (backend)
+
+---
+
+🚀 DEPLOYMENT
+=============
+
+Frontend: Vercel, Netlify, or GitHub Pages
+Backend: Heroku, AWS EC2, or DigitalOcean
+Database: MongoDB Atlas (recommended)
+
+---
+
+📞 SUPPORT
+==========
+
+Issues: Check GitHub Issues
+Docs: See docs/ folder
+Email: support@housepick.com
+
+---
+
+✨ FUTURE FEATURES
+==================
+
+□ Mobile App (React Native)
+□ Virtual Tours (360°)
+□ AI Recommendations
+□ Advanced Analytics
+□ Rating System
+□ Subscription Tiers
+□ Push Notifications
+□ Offline Mode
+
+---
+
+Last Updated: June 11, 2026
+Version: 1.0.0-beta
+Status: 🔄 In Development

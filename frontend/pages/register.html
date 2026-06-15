@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - HousePick</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, #1E3A8A, #10B981);">
+  <header style="background-color: transparent; border: none;">
+    <a href="../index.html" class="logo" style="color: white;">
+      <div class="logo-icon">🏠</div>
+      <div>
+        <div>HousePick</div>
+        <div class="slogan">Pick. Click. Move In.</div>
+      </div>
+    </a>
+    <nav>
+      <a href="../index.html" style="color: white;">Home</a>
+    </nav>
+  </header>
+
+  <div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 2rem;">
+    <div style="background: white; padding: 3rem; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); max-width: 500px; width: 100%;">
+      <h2 style="text-align: center; margin-bottom: 2rem; color: #1E3A8A;">Join HousePick</h2>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label>I am a:</label>
+          <div style="display: flex; gap: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="radio" name="userRole" value="tenant" required>
+              <span>Tenant</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="radio" name="userRole" value="landlord" required>
+              <span>Landlord</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="fullName" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+254712345678" required>
+        </div>
+
+        <div class="form-group">
+          <label>M-PESA Number (for payments)</label>
+          <input type="tel" id="mpesaNumber" placeholder="+254712345678" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 0.5rem; align-items: flex-start;">
+          <input type="checkbox" id="terms" required style="margin-top: 0.25rem;">
+          <label for="terms" style="margin-bottom: 0; font-size: 0.9rem;">I agree to the <a href="#" style="color: #F97316;">Terms of Service</a> and <a href="#" style="color: #F97316;">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;" id="registerBtn">Create Account</button>
+        <div id="errorMessage" style="color: #DC2626; display: none; text-align: center; margin-bottom: 1rem;"></div>
+      </form>
+
+      <div style="text-align: center;">
+        <p style="color: #6B7280;">Already have an account? <a href="login.html" style="color: #F97316; text-decoration: none; font-weight: 600;">Login here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:3000/api';
+
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const role = document.querySelector('input[name="userRole"]:checked').value;
+      const name = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const mpesaNumber = document.getElementById('mpesaNumber').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorDiv = document.getElementById('errorMessage');
+      const registerBtn = document.getElementById('registerBtn');
+      
+      // Validate passwords match
+      if (password !== confirmPassword) {
+        errorDiv.textContent = 'Passwords do not match';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      // Clear previous errors
+      errorDiv.style.display = 'none';
+      errorDiv.textContent = '';
+      
+      try {
+        registerBtn.disabled = true;
+        registerBtn.textContent = 'Creating Account...';
+        
+        const response = await fetch(API_BASE_URL + '/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role,
+            name,
+            email,
+            phone,
+            mpesaNumber,
+            password
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(data.error || 'Registration failed');
+        }
+        
+        // Show success message and redirect to login
+        alert('Registration successful! Please log in with your credentials.');
+        window.location.href = './login.html';
+      } catch (error) {
+        console.error('Registration error:', error);
+        errorDiv.textContent = error.message || 'Registration failed. Please try again.';
+        errorDiv.style.display = 'block';
+        registerBtn.disabled = false;
+        registerBtn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>
